@@ -283,6 +283,9 @@ def build_hierarchy(interaction_ids: List[int] = None) -> None:
             # Process results
             next_level_candidates = set()
 
+            # Optimization: Build graph once per batch
+            parent_graph = build_parent_graph(PathwayParent)
+
             for result in results:
                 if isinstance(result, Exception):
                     continue
@@ -323,7 +326,7 @@ def build_hierarchy(interaction_ids: List[int] = None) -> None:
                     db.session.commit()
 
                 # Prevent cycles - check with actual graph state
-                parent_graph = build_parent_graph(PathwayParent)
+                # Optimized: uses pre-built graph from batch start
                 if would_create_cycle(child_pw.id, parent_pw.id, parent_graph):
                     logger.warning(f"  Skipping '{child_name}' -> '{parent_name}': would create cycle")
                     continue
@@ -336,6 +339,10 @@ def build_hierarchy(interaction_ids: List[int] = None) -> None:
                 )
                 db.session.add(link)
                 db.session.commit()
+
+                # Update in-memory graph for subsequent checks in this batch
+                if child_pw.id not in parent_graph: parent_graph[child_pw.id] = []
+                parent_graph[child_pw.id].append(parent_pw.id)
 
                 all_processed.add(child_name)
 
