@@ -55,10 +55,10 @@ HTML = r"""<!DOCTYPE html>
     <!-- Inline Controls Row: View Tabs + Research Settings -->
     <div class="header-controls-row">
       <div class="view-tabs">
-        <button class="header-btn tab-btn active" onclick="switchView('graph')">Graph View</button>
+        <button class="header-btn tab-btn active" onclick="switchView('card')">Card View</button>
+        <button class="header-btn tab-btn" onclick="switchView('graph')">Graph View</button>
         <button class="header-btn tab-btn" onclick="switchView('table')">Table View</button>
         <button class="header-btn tab-btn" onclick="switchView('chat')">Chat</button>
-        <button class="header-btn tab-btn" onclick="switchView('card')">Card View</button>
       </div>
 
       <details class="config-details-inline">
@@ -95,7 +95,7 @@ HTML = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <div id="network" class="view-container">
+  <div id="network" class="view-container" style="display:none;">
     <!-- Pathway Explorer Sidebar -->
     <div id="pathway-sidebar" class="pathway-sidebar">
       <div class="pathway-sidebar-header">
@@ -225,7 +225,7 @@ HTML = r"""<!DOCTYPE html>
     </div>
   </div>
 
-  <div id="card-view" class="view-container" style="display:none; width: 100%; height: 100%; background: #0a0612; position: relative; overflow: hidden;">
+  <div id="card-view" class="view-container" style="width: 100%; height: 100%; background: #0a0612; position: relative; overflow: hidden;">
     <!-- Pathway Explorer V2 - Neural Command Design -->
     <div id="pathway-explorer-v2" class="pathway-explorer-v2">
       <!-- Header -->
@@ -507,15 +507,18 @@ HTML = r"""<!DOCTYPE html>
   </div>
 </div>
 
-<!-- Modal restored -->
-<div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <div class="modal-content">
+<!-- Beautiful Modal -->
+<div id="modal" class="modal-backdrop" onclick="closeModal(event)" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-container" onclick="event.stopPropagation()">
     <div class="modal-header">
-      <h2 class="modal-title" id="modalTitle">Details</h2>
-      <button class="close-btn" onclick="closeModal()" aria-label="Close dialog">&times;</button>
+       <div class="modal-title-group">
+          <h2 class="modal-symbol" id="modalTitle">Details</h2>
+          <span class="modal-subtitle" id="modalSubtitle">Interaction Details</span>
+       </div>
+       <button class="modal-close-btn" onclick="closeModal()" aria-label="Close dialog">&times;</button>
     </div>
-    <div class="modal-body">
-      <div id="modalBody"></div>
+    <div class="modal-scroll-content" id="modalBody">
+       <!-- Dynamic Content -->
     </div>
   </div>
 </div>
